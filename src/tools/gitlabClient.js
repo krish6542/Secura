@@ -23,6 +23,7 @@ async function gitlabFetch(path, options = {}, maxRetries = MAX_RETRIES) {
   // Use dynamically injected token from webhook auth, or fallback to admin env var
   const dynamicToken = gitlabAuthContext.getStore()?.gitlabToken;
   const tokenToUse = dynamicToken || process.env.GITLAB_TOKEN || '';
+  
 
   const headers = {
     'PRIVATE-TOKEN': tokenToUse,
@@ -35,6 +36,13 @@ async function gitlabFetch(path, options = {}, maxRetries = MAX_RETRIES) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
     const start = Date.now();
+    
+    if (attempt === 1) {
+      const tokenSource = dynamicToken ? 'Dynamic (User)' : (process.env.GITLAB_TOKEN ? 'Environment (Admin)' : 'NONE');
+      // More descriptive log for the user to troubleshoot 403s
+      const tokenPrefix = tokenToUse ? tokenToUse.slice(0, 8) + '...' : 'null';
+      logger.info(`[GitLab] Requesting ${path} | Source: ${tokenSource} | Token Prefix: ${tokenPrefix} | Base URL: ${GITLAB_API}`);
+    }
 
     try {
       const res = await fetch(url, {

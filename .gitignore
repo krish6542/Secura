@@ -6,10 +6,16 @@ yarn-error.log*
 
 # Environment secrets — NEVER commit
 .env
+serviceAccountKey.json
+*.key
+*.pem
+*.pfx
 
-# Runtime data (persisted locally, excluded from image)
+# Runtime data (persisted locally, excluded from image/repo)
 data/
 logs/
+temp/
+tmp/
 
 # OS
 .DS_Store
@@ -21,10 +27,18 @@ Thumbs.db
 *.swp
 *.swo
 
-# Misc
+# Misc / Debug / Binaries
 *.log
 .firebase/
 firebase-debug.log
-test_debug.js
-debug_output.json
-
+test_*.js
+!test_all.js
+fix_db.js
+print_routes.js
+routes.txt
+routes_utf8.txt
+test_results.txt
+e2e_error.txt
+ngrok.exe
+.gemini/
+brain/

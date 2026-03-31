@@ -199,7 +199,7 @@ function buildDashboardComment({ mr, context, audit, docs, risk, green }) {
         `| Models Used | Groq (Llama 3.3) + Gemini 1.5 Flash |`,
         `| Agreement Rate | **${Math.round((consensusData.agreementRate || 0) * 100)}%** |`,
         `| Confirmed by Both | ${consensusData.confirmedByBoth ?? 0} finding(s) 🤝 |`,
-        `| Groq Only | ${consensusData.claudeOnly ?? 0} finding(s) 🔵 |`,
+        `| Groq Only | ${consensusData.groqOnly ?? 0} finding(s) 🔵 |`,
         `| Gemini Only | ${consensusData.geminiOnly ?? 0} finding(s) 🟢 |`,
         `| Regex / CVE Detected | ${consensusData.regexDetected ?? 0} finding(s) ⚡ |`,
         `| High Confidence (≥90%) | ${consensusData.highConfidenceFindings ?? 0} finding(s) |`,

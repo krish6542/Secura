@@ -34,12 +34,12 @@ const fileFormat = combine(
 const transports = [
   new winston.transports.Console({
     format: consoleFormat,
-    level: 'info', // hardcoded for demo — suppresses debug GitLab API call noise
+    level: 'info', // enabled for troubleshooting 403s
   }),
   new winston.transports.File({
     filename: path.join(logsDir, 'app.log'),
     format: fileFormat,
-    level: 'debug',
+    level: 'info',
     maxsize: 10 * 1024 * 1024, // 10 MB
     maxFiles: 5,
     tailable: true,

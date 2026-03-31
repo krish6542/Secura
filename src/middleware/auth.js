@@ -68,6 +68,9 @@ export async function validateWebhookSecret(req, res, next) {
     }
 
     // Attach matched user so orchestration knows whose GitLab token to use
+    if (matchedUser) {
+      logger.info(`Webhook Auth: Matched user "${matchedUser.username}" (ID: ${matchedUser.id})`);
+    }
     req.securaUser = matchedUser;
     next();
   } catch (err) {
